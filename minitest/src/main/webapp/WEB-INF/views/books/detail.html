@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('Chi tiet sach')}"></head>
+<body>
+<div class="container">
+    <header th:replace="~{fragments/header :: header('Chi tiet sach')}"></header>
+    
+    <main>
+        <div th:if="${book}" th:class="${book.price >= 300000} ? 'highlight' : ''">
+            <h2 th:text="'Chi tiet sach: ' + ${book.name}">Chi tiê sách</h2>
+            
+            <table style="max-width: 600px;">
+                <tr>
+                    <th style="width: 150px;">Ma sach:</th>
+                    <td th:text="${book.id}">1</td>
+                </tr>
+                <tr>
+                    <th>Ten sach:</th>
+                    <td th:text="${book.name}">Ten sach</td>
+                </tr>
+                <tr>
+                    <th>Tac gia:</th>
+                    <td th:text="${book.author}">Tac gia</td>
+                </tr>
+                <tr>
+                    <th>Gia ban:</th>
+                    <td>
+                        <span th:text="${#numbers.formatDecimal(book.price, 0, 'COMMA', 0, 'POINT')} + ' VNH'">250,000 VNH</span>
+                        <span th:if="${book.price >= 300000}" style="color: #856404; font-weight: bold;"> (Sach gia cao)</span>
+                    </td>
+                </tr>
+            </table>
+            
+            <div style="margin-top: 20px;">
+                <a href="/books" class="btn btn-secondary">Quay ly danh sach</a>
+            </div>
+        </div>
+        
+        <div th:unless="${book}">
+            <h2>Khong tim thay sach</h2>
+            <p>Sach ban yeu cau khong ton tai.</p>
+            <a href="/books" class="btn">Quay ly danh sach</a>
+        </div>
+    </main>
+    
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+</div>
+</body>
+</html>

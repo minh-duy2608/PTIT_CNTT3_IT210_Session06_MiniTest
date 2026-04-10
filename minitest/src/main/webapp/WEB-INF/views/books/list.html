@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('Danh sach sach')}"></head>
+<body>
+<div class="container">
+    <header th:replace="~{fragments/header :: header('Danh sach sach')}"></header>
+    
+    <main>
+        <h2>Danh sach sach</h2>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Ma sach</th>
+                    <th>Ten sach</th>
+                    <th>Tac gia</th>
+                    <th>Gia ban</th>
+                    <th>Thao tac</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="book : ${books}" th:class="${book.price >= 300000} ? 'highlight' : ''">
+                    <td th:text="${book.id}">1</td>
+                    <td th:text="${book.name}">Ten sach</td>
+                    <td th:text="${book.author}">Tac gia</td>
+                    <td th:text="${#numbers.formatDecimal(book.price, 0, 'COMMA', 0, 'POINT')} + ' VNH'">250,000 VNH</td>
+                    <td>
+                        <a th:href="@{/books/{id}(id=${book.id})}" class="btn">Xem chi tiet</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div style="margin-top: 20px;">
+            <p><strong>Ghi chu:</strong>  Cac sach co gia ban 300,000 VNH hoac cao .</p>
+        </div>
+    </main>
+    
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+</div>
+</body>
+</html>
